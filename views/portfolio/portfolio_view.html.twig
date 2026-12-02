@@ -77,7 +77,7 @@
                     {% endif %}
                     <div class="btnbox">
                         <a href="/automation-diagnosis?from=portfolio-{{ portfolio.id }}" class="solid_btn">내 업무 자동화 진단하기</a>
-                        <a href="/contact?inquiry=business" class="line_btn">유사 프로젝트 문의</a>
+                        <a href="/contact{{ portfolio.id == 2 ? '?package=business-site' : '?inquiry=business' }}" class="line_btn">유사 프로젝트 문의</a>
                         {% if portfolio.site_link %}
                             <a href="{{ portfolio.site_link }}" class="line_btn" target="_blank">사이트 바로가기</a>
                         {% endif %}

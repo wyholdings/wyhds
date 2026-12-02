@@ -68,6 +68,38 @@ class BlockedIpModel
         ]);
     }
 
+    public function recordSecurity404(string $ip, int $windowMinutes, int $threshold, int $blockMinutes): void
+    {
+        $windowMinutes = max(1, $windowMinutes);
+        $threshold = max(1, $threshold);
+
+        $this->db->exec("
+            CREATE TABLE IF NOT EXISTS security_404_events (
+                ip VARCHAR(45) NOT NULL,
+                occurred_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                INDEX idx_occurred_at (occurred_at),
+                INDEX idx_ip_occurred_at (ip, occurred_at)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+        ");
+        $this->db->exec("DELETE FROM security_404_events WHERE occurred_at < NOW() - INTERVAL {$windowMinutes} MINUTE");
+        $stmt = $this->db->prepare("INSERT INTO security_404_events (ip) VALUES (:ip)");
+        $stmt->execute(['ip' => $ip]);
+
+        $stmt = $this->db->prepare("
+            SELECT
+                (SELECT COUNT(*) FROM security_404_events
+                 WHERE ip = :security_ip AND occurred_at >= NOW() - INTERVAL {$windowMinutes} MINUTE)
+                +
+                (SELECT COUNT(*) FROM visitor_logs
+                 WHERE ip = :visitor_ip AND status_code = 404
+                   AND visited_at >= NOW() - INTERVAL {$windowMinutes} MINUTE)
+        ");
+        $stmt->execute(['security_ip' => $ip, 'visitor_ip' => $ip]);
+        if ((int)$stmt->fetchColumn() >= $threshold) {
+            $this->blockIfNotBlocked($ip, $blockMinutes, "Auto block: {$threshold}+ 404s in {$windowMinutes}m");
+        }
+    }
+
     private function cleanupExpired(): void
     {
         $this->db->exec("DELETE FROM blocked_ips WHERE blocked_until <= NOW()");

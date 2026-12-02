@@ -41,7 +41,10 @@ function resolveClientIp(): string
     return '';
 }
 
-$clientIp = resolveClientIp();
+$officeIp = trim((string)($_ENV['VISITOR_LOG_OFFICE_IP'] ?? ''));
+// Use the server's peer/client address, not a directly supplied forwarding header.
+$excludeOfficeVisit = $officeIp !== '' && ($_SERVER['REMOTE_ADDR'] ?? '') === $officeIp;
+$clientIp = $excludeOfficeVisit ? $officeIp : resolveClientIp();
 $blockWindowMinutes = (int)($_ENV['BLOCK_404_WINDOW_MINUTES'] ?? 10);
 $blockThreshold = (int)($_ENV['BLOCK_404_THRESHOLD'] ?? 10);
 $blockMinutes = (int)($_ENV['BLOCK_404_DURATION_MINUTES'] ?? 60);
@@ -60,7 +63,16 @@ $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && !preg_match('#^/admin#', $path)) {
     $shouldLog = $accept === '' || stripos($accept, 'text/html') !== false;
 
-    if ($shouldLog) {
+    if ($shouldLog && $excludeOfficeVisit) {
+        // Keep abuse detection independent of visit analytics for the office IP.
+        register_shutdown_function(static function () use (
+            $blockModel, $clientIp, $blockWindowMinutes, $blockThreshold, $blockMinutes
+        ) {
+            if (http_response_code() === 404) {
+                $blockModel->recordSecurity404($clientIp, $blockWindowMinutes, $blockThreshold, $blockMinutes);
+            }
+        });
+    } elseif ($shouldLog) {
         $visitModel = new App\Models\VisitorLogModel();
         $visitLogId = $visitModel->createLog(
             $path ?? '/',
