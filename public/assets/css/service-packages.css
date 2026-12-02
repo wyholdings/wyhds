@@ -28,3 +28,6 @@
 @media screen and (max-width: 1560px) { .package-intro { margin-right: 20px; margin-left: 20px; } }
 @media screen and (max-width: 1024px) { .package-intro__heading { display: block; } .package-intro__heading h1 { font-size: 34px; } .package-intro__heading span { display: block; margin-top: 16px; } .package-grid { gap: 14px; } .package-card { padding: 29px 22px 24px; } .package-card h2 { font-size: 23px; } }
 @media screen and (max-width: 760px) { .package-intro { margin: 0 16px 64px; padding-bottom: 50px; } .package-intro__heading h1 { font-size: 28px; } .package-grid { grid-template-columns: 1fr; gap: 18px; } .package-card { padding: 30px 24px 24px; } .package-card__summary, .package-card__fit { min-height: auto; } .package-intro__foot { display: block; } .package-intro__foot a { display: inline-block; margin-top: 12px; } }
+
+.package-card > .package-card__demo { margin-top: 8px; border: 1px solid #b8d0e7; background: #edf5ff; color: #164c86; }
+.package-card > .package-card__demo:hover { background: #dcecff; color: #123d6e; }

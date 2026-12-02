@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>학술대회 운영 데모 | 우용디앤에스</title>
+<meta name="description" content="가상의 학술대회에서 참가자 사전등록부터 사무국 입금 확인과 엑셀 명단 다운로드까지 체험해 보세요.">
+<link rel="stylesheet" href="demo.css">
+<script src="xlsx.js" defer></script><script src="demo.js" defer></script>
+</head>
+<body>
+<header class="sitebar"><div class="frame bar-inner">
+<a class="logo" href="/services" aria-label="우용디앤에스 서비스 안내"><span>WY</span><span>D&amp;S</span><small>우용디앤에스</small></a>
+<a class="top-link" href="/services">서비스 안내 <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="title"><div class="frame hero-grid">
+<div><p class="tag"><span></span> 가상 행사 · 3분 체험</p><h1 id="title">학술대회 운영,<br>직접 체험해 보세요.</h1><p class="intro">참가자 사전등록부터 사무국 입금 확인, 납부자 명단까지.<br class="wide"> 가상의 학술대회에서 양쪽 화면을 직접 써볼 수 있어요.</p></div>
+<div class="hero-ticket"><p>DEMO CONFERENCE</p><strong>2027 학술교류 춘계학술대회</strong><span>6월 18일 · 가상 컨벤션홀</span><hr><small>발표 세션 · 포스터 세션 · 네트워킹</small></div>
+</div></section>
+<div class="frame content">
+<div class="notice"><strong>체험용 안내</strong> 모든 정보는 샘플입니다. 개인정보 입력, 로그인, 실제 입금이나 결제가 없으며 새로고침하면 초기화됩니다.</div>
+<nav class="modes" aria-label="체험 화면">
+<button type="button" data-mode="participant" aria-current="step"><span>01</span> 참가자 체험</button>
+<button type="button" data-mode="office"><span>02</span> 사무국 체험</button>
+</nav>
+<noscript><p>체험을 시작하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+<section id="participant" class="panel" aria-labelledby="participant-title">
+<div class="section-head"><div><p class="eyebrow">PARTICIPANT</p><h2 id="participant-title" tabindex="-1">사전등록하기</h2><p>아래 샘플 참가자로 행사에 신청해 보세요.</p></div></div>
+<div class="participant-grid"><div>
+<div class="sample"><span>예시 참가자</span><strong>김하늘</strong><small>가상연구기관 · 샘플 데이터</small></div>
+<fieldset id="type-field"><legend>등록 구분</legend>
+<label class="option"><input type="radio" name="group" value="member" checked><span>회원</span><strong>80,000원</strong></label>
+<label class="option"><input type="radio" name="group" value="guest"><span>비회원</span><strong>110,000원</strong></label>
+</fieldset>
+</div><aside class="summary"><p>등록비</p><strong id="fee">80,000원</strong><p>납부 방법 · 가상 무통장입금</p><button class="primary" id="register" type="button">샘플로 사전등록</button>
+<div id="receipt" class="receipt" hidden><strong id="receipt-title" tabindex="-1"></strong><p id="receipt-copy"></p><button type="button" data-mode="office" class="secondary">사무국에서 확인하기 →</button></div>
+</aside></div></section>
+<section id="office" class="panel" aria-labelledby="office-title" hidden>
+<div class="section-head"><div><p class="eyebrow">SECRETARIAT</p><h2 id="office-title" tabindex="-1">참가 신청 관리</h2><p>입금 내역을 확인한 뒤, 납부 완료 명단을 내려받으세요.</p></div><button type="button" class="secondary" id="load-sample">샘플 신청 불러오기</button></div>
+<div class="stat-grid"><div><span>전체 신청</span><strong id="total">0명</strong></div><div><span>납부 완료</span><strong id="paid">0명</strong></div><div><span>확인된 입금액</span><strong id="amount">0원</strong></div></div>
+<div class="exception"><strong>미확인 입금 1건</strong><span>동명이인 입금 내역은 등록번호 등 추가 정보 확인 전까지 보류합니다. 납부 완료 명단에는 포함되지 않아요.</span></div>
+<div class="list-head"><h3>신청자 목록</h3><label><input id="paid-only" type="checkbox"> 납부 완료만 보기</label></div>
+<p id="empty" class="empty"></p>
+<div class="records" id="records"></div>
+<div class="actions"><button class="primary" type="button" id="download" disabled>납부자 명단 엑셀 다운로드</button><button class="secondary" type="button" id="reset">체험 초기화</button></div>
+<p id="status" class="status" aria-live="polite"></p>
+</section>
+<section class="cta" aria-labelledby="cta-title"><div><p class="eyebrow">YOUR NEXT CONFERENCE</p><h2 id="cta-title">우리 학회 행사에 맞춰 만들고 싶다면?</h2><p>등록 규칙부터 초록 접수와 행사 운영까지 필요한 범위를 상담해 보세요.</p></div><a class="primary" href="/contact?package=event-system">우리 학회 행사 구축 문의하기 →</a></section>
+</div>
+</main>
+<footer class="frame foot">우용디앤에스 · 학술대회 홈페이지 및 운영 시스템 구축 <span>이 페이지는 실제 행사가 아닙니다.</span></footer>
+</body>
+</html>
