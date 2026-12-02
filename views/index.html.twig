@@ -1,6 +1,19 @@
 {% extends 'layout/base.html.twig' %}
 {% set isMain = true %}
 
+{% block styles %}
+<style>
+    .scholar-hero .hero-actions .hero-case-link { align-self: center; color: #e6efff; padding: 10px 0; text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
+    .scholar-hero .hero-actions a:focus-visible { outline: 3px solid #ffcf64; outline-offset: 4px; }
+    @media (max-width: 760px) {
+        .scholar-hero .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+        .scholar-hero .hero-actions .btn { min-width: 0; height: auto; min-height: 48px; padding: 8px 4px; font-size: 14px; text-align: center; }
+        .scholar-hero .hero-actions .btn:after { display: none; }
+        .scholar-hero .hero-actions .hero-case-link { grid-column: 1 / -1; justify-self: start; padding: 5px 0; }
+    }
+</style>
+{% endblock %}
+
 {% block body %}
 <main class="scholar-main">
     <section id="mainvisual" class="scholar-hero">
@@ -12,7 +25,8 @@
                 <p class="desc">학술행사 운영에 필요한 기능을 한번에 제공합니다.<br>다수의 학회 및 국제컨퍼런스 구축 경험을 바탕으로 운영자가 편하게 관리할 수 있는 맞춤형 시스템을 구축합니다.</p>
                 <div class="hero-actions">
                     <a class="btn primary" href="/contact">빠른 견적 문의</a>
-                    <a class="btn secondary" href="/portfolio">실제 구축 사례 보기</a>
+                    <a class="btn secondary" href="/demo/conference/">학술대회 데모 체험</a>
+                    <a class="hero-case-link" href="/portfolio">실제 구축 사례 보기</a>
                 </div>
             </div>
 

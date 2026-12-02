@@ -7,6 +7,9 @@
 # URL 재작성 시작
 RewriteEngine On
 
+# Keep the original PHP demo route available alongside /demo/conference/.
+RewriteRule ^demo/?$ index.php [QSA,L]
+
 # index.php, .htaccess 파일은 제외하고, 실제 파일/디렉토리 아닌 경우만 rewrite
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
