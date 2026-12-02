@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex">
 <title>학술대회 운영 데모 | 우용디앤에스</title>
 <meta name="description" content="가상의 학술대회에서 참가자 사전등록부터 사무국 입금 확인과 엑셀 명단 다운로드까지 체험해 보세요.">
-<link rel="stylesheet" href="demo.css">
-<script src="xlsx.js" defer></script><script src="demo.js" defer></script>
+<link rel="stylesheet" href="demo.css?v=20261202-2">
+<script src="xlsx.js" defer></script><script src="demo.js?v=20261202-2" defer></script>
 </head>
 <body>
 <header class="sitebar"><div class="frame bar-inner">
@@ -16,12 +16,21 @@
 </div></header>
 <main id="main">
 <section class="hero" aria-labelledby="title"><div class="frame hero-grid">
-<div><p class="tag"><span></span> 가상 행사 · 3분 체험</p><h1 id="title">학술대회 운영,<br>직접 체험해 보세요.</h1><p class="intro">참가자 사전등록부터 사무국 입금 확인, 납부자 명단까지.<br class="wide"> 가상의 학술대회에서 양쪽 화면을 직접 써볼 수 있어요.</p></div>
+<div><p class="tag"><span></span> 가상 행사 · 3분 체험</p><h1 id="title">학술대회 운영,<br>직접 체험해 보세요.</h1><p class="intro">참가자 사전등록부터 사무국 입금 확인, 납부자 명단까지.<br class="wide"> 가상의 학술대회에서 양쪽 화면을 직접 써볼 수 있어요.</p><div class="hero-links"><a class="secondary" href="#experience">참가·사무국 체험하기 ↓</a><a class="secondary" href="#program">프로그램 보기</a></div></div>
 <div class="hero-ticket"><p>DEMO CONFERENCE</p><strong>2027 학술교류 춘계학술대회</strong><span>6월 18일 · 가상 컨벤션홀</span><hr><small>발표 세션 · 포스터 세션 · 네트워킹</small></div>
 </div></section>
 <div class="frame content">
+<nav class="subnav" aria-label="행사 안내"><a href="#overview">행사 소개</a><a href="#program">학술 프로그램</a><a href="#guide">사전등록 안내</a><a href="#experience">3분 체험</a></nav>
 <div class="notice"><strong>체험용 안내</strong> 모든 정보는 샘플입니다. 개인정보 입력, 로그인, 실제 입금이나 결제가 없으며 새로고침하면 초기화됩니다.</div>
-<nav class="modes" aria-label="체험 화면">
+<div class="conference-content" id="overview">
+<section class="overview-card" aria-labelledby="overview-title"><p class="eyebrow">CONFERENCE OVERVIEW</p><h2 id="overview-title">연구가 만나는 하루</h2><p>기조강연부터 구연 발표, 포스터 세션까지. 다양한 분야의 연구자가 경험을 나누는 가상의 학술대회입니다.</p>
+<dl class="event-facts"><div><dt>일시</dt><dd>2027.06.18(금) · 09:00~17:30</dd></div><div><dt>장소</dt><dd>가상 컨벤션홀 · A/B 트랙</dd></div><div><dt>사전등록</dt><dd>6월 11일(금) 18:00 마감 <small>예시</small></dd></div></dl></section>
+<section class="program-card" aria-labelledby="program-title" id="program"><p class="eyebrow">SCIENTIFIC PROGRAM</p><h2 id="program-title">학술 프로그램</h2><div class="track-switch" aria-label="프로그램 트랙"><button type="button" data-track="a" aria-pressed="true">트랙 A · 구연</button><button type="button" data-track="b" aria-pressed="false">트랙 B · 포스터</button></div>
+<ol class="agenda" id="track-a"><li><time>09:00</time><div><strong>등록 및 개회</strong><span>로비 · 개회 안내</span></div></li><li><time>10:00</time><div><strong>기조강연: 연구 데이터의 새로운 활용</strong><span>그랜드홀 · 기조강연</span></div></li><li><time>13:30</time><div><strong>구연 발표: 현장 사례와 연구 설계</strong><span>A홀 · 세션 및 질의응답</span></div></li></ol>
+<ol class="agenda" id="track-b" hidden><li><time>09:30</time><div><strong>포스터 전시 시작</strong><span>B홀 · 자유 관람</span></div></li><li><time>11:00</time><div><strong>포스터 발표 1: 데이터와 방법론</strong><span>B홀 · 발표자 질의응답</span></div></li><li><time>15:00</time><div><strong>포스터 발표 2: 실무 적용 사례</strong><span>B홀 · 토론 및 네트워킹</span></div></li></ol></section>
+</div>
+<section class="guide-card" id="guide" aria-labelledby="guide-title"><div><p class="eyebrow">REGISTRATION GUIDE</p><h2 id="guide-title">사전등록 안내</h2><p>회원 여부에 따라 등록비가 달라집니다. 신청 후 사무국에서 입금을 확인하면 납부 완료로 바뀝니다.</p></div><div class="guide-faq"><details><summary>등록비는 얼마인가요?</summary><p>회원 80,000원, 비회원 110,000원입니다. 체험에는 실제 납부가 없습니다.</p></details><details><summary>입금은 어떻게 확인하나요?</summary><p>사무국 화면에서 신청번호와 금액이 일치하는 내역만 확인 처리합니다. 확인할 수 없는 내역은 보류합니다.</p></details></div></section>
+<nav class="modes" id="experience" aria-label="체험 화면">
 <button type="button" data-mode="participant" aria-current="step"><span>01</span> 참가자 체험</button>
 <button type="button" data-mode="office"><span>02</span> 사무국 체험</button>
 </nav>
@@ -38,14 +47,14 @@
 <div id="receipt" class="receipt" hidden><strong id="receipt-title" tabindex="-1"></strong><p id="receipt-copy"></p><button type="button" data-mode="office" class="secondary">사무국에서 확인하기 →</button></div>
 </aside></div></section>
 <section id="office" class="panel" aria-labelledby="office-title" hidden>
-<div class="section-head"><div><p class="eyebrow">SECRETARIAT</p><h2 id="office-title" tabindex="-1">참가 신청 관리</h2><p>입금 내역을 확인한 뒤, 납부 완료 명단을 내려받으세요.</p></div><button type="button" class="secondary" id="load-sample">샘플 신청 불러오기</button></div>
-<div class="stat-grid"><div><span>전체 신청</span><strong id="total">0명</strong></div><div><span>납부 완료</span><strong id="paid">0명</strong></div><div><span>확인된 입금액</span><strong id="amount">0원</strong></div></div>
-<div class="exception"><strong>미확인 입금 1건</strong><span>동명이인 입금 내역은 등록번호 등 추가 정보 확인 전까지 보류합니다. 납부 완료 명단에는 포함되지 않아요.</span></div>
-<div class="list-head"><h3>신청자 목록</h3><label><input id="paid-only" type="checkbox"> 납부 완료만 보기</label></div>
-<p id="empty" class="empty"></p>
+<div class="section-head"><div><p class="eyebrow">SECRETARIAT</p><h2 id="office-title" tabindex="-1">참가 신청 관리</h2><p>입금 내역을 확인한 뒤, 납부 완료 명단을 내려받으세요.</p></div><button type="button" class="secondary" id="load-sample">샘플 신청 1건 추가</button></div>
+<div class="stat-grid"><div><span>전체 신청</span><strong id="total">3명</strong></div><div><span>납부 완료</span><strong id="paid">1명</strong></div><div><span>입금 대기</span><strong id="pending">1명</strong></div><div><span>확인된 입금액</span><strong id="amount">80,000원</strong></div></div>
+<details class="exception" id="exception-details"><summary><strong>미확인 입금 1건</strong> 내역 보기</summary><p>김하늘 · 80,000원 · 신청번호 없음. 같은 이름만으로는 어떤 신청인지 판단할 수 없어 보류합니다. 납부 완료 명단과 확인된 입금액에는 포함되지 않습니다.</p></details>
+<div class="list-head"><h3>신청자 목록</h3><label class="filter">상태 <select id="status-filter"><option value="all">전체</option><option value="pending">입금 대기</option><option value="paid">납부 완료</option><option value="cancelled">신청 취소</option></select></label></div>
+<p id="empty" class="empty" hidden>해당 상태의 신청자가 없습니다.</p>
 <div class="records" id="records"></div>
 <div class="actions"><button class="primary" type="button" id="download" disabled>납부자 명단 엑셀 다운로드</button><button class="secondary" type="button" id="reset">체험 초기화</button></div>
-<p id="status" class="status" aria-live="polite"></p>
+<p id="status" class="status" aria-live="polite" tabindex="-1"></p>
 </section>
 <section class="cta" aria-labelledby="cta-title"><div><p class="eyebrow">YOUR NEXT CONFERENCE</p><h2 id="cta-title">우리 학회 행사에 맞춰 만들고 싶다면?</h2><p>등록 규칙부터 초록 접수와 행사 운영까지 필요한 범위를 상담해 보세요.</p></div><a class="primary" href="/contact?package=event-system">우리 학회 행사 구축 문의하기 →</a></section>
 </div>
